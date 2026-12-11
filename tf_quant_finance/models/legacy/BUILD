@@ -12,6 +12,7 @@ py_library(
     name = "models",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":brownian_motion",
         ":ito_process",
@@ -22,6 +23,7 @@ py_library(
     name = "ito_process",
     srcs = ["ito_process.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math/random_ops",
         # numpy dep,
@@ -34,6 +36,7 @@ py_library(
     name = "brownian_motion_utils",
     srcs = ["brownian_motion_utils.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math:gradient",
         # numpy dep,
@@ -48,6 +51,7 @@ py_test(
     timeout = "moderate",
     srcs = ["brownian_motion_utils_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":brownian_motion_utils",  # This dependency is deliberate. The bm utils will not be exported to top level TFF.
         # test util,
@@ -60,6 +64,7 @@ py_library(
     name = "brownian_motion",
     srcs = ["brownian_motion.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":brownian_motion_utils",
         ":ito_process",
@@ -76,6 +81,7 @@ py_test(
     timeout = "moderate",
     srcs = ["brownian_motion_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":brownian_motion",
         # test util,

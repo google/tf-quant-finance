@@ -12,6 +12,7 @@ py_library(
     name = "sabr",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":sabr_model",
         "//tf_quant_finance/models/sabr/approximations",
@@ -22,6 +23,7 @@ py_library(
     name = "sabr_model",
     srcs = ["sabr_model.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/black_scholes:implied_vol_newton_root",
         "//tf_quant_finance/math/random_ops",
@@ -40,6 +42,7 @@ py_test(
     srcs = ["sabr_model_test.py"],
     shard_count = 12,
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":sabr_model",
         "//tf_quant_finance",

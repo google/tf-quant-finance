@@ -12,6 +12,7 @@ py_library(
     name = "rates",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":forwards",
         ":swap_curve_bootstrap",
@@ -28,6 +29,7 @@ py_library(
     name = "swap_curve_fit",
     srcs = ["swap_curve_fit.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math:gradient",
         "//tf_quant_finance/math/interpolation/linear:linear_interpolation",
@@ -43,6 +45,7 @@ py_library(
     name = "swap_curve_bootstrap",
     srcs = ["swap_curve_bootstrap.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":swap_curve_fit",
         "//tf_quant_finance/math/interpolation/linear:linear_interpolation",
@@ -58,6 +61,7 @@ py_library(
     name = "swap_curve_common",
     srcs = ["swap_curve_common.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/types",
         "//tf_quant_finance/utils",
@@ -71,6 +75,7 @@ py_test(
     srcs = ["swap_curve_test.py"],
     shard_count = 16,
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":swap_curve_fit",
         "//tf_quant_finance",
@@ -87,6 +92,7 @@ py_library(
     name = "forwards",
     srcs = ["forwards.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math:segment_ops",
         # numpy dep,

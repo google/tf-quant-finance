@@ -12,6 +12,7 @@ py_library(
     name = "nelson_seigel_svensson",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":nelson_seigel_svensson_interpolation",
         # tensorflow dep,
@@ -22,6 +23,7 @@ py_library(
     name = "nelson_seigel_svensson_interpolation",
     srcs = ["nelson_seigel_svensson_interpolation.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/types",
         "//tf_quant_finance/utils",
@@ -36,6 +38,7 @@ py_test(
     srcs = ["nelson_seigel_svensson_interpolation_test.py"],
     shard_count = 2,
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":nelson_seigel_svensson_interpolation",
         "//tf_quant_finance",

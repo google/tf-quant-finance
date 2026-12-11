@@ -12,6 +12,7 @@ py_library(
     name = "analytics",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":cashflows",
         ":forwards",
@@ -23,6 +24,7 @@ py_library(
     name = "forwards",
     srcs = ["forwards.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math:segment_ops",
         # numpy dep,
@@ -36,6 +38,7 @@ py_test(
     srcs = ["forwards_test.py"],
     shard_count = 4,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -49,6 +52,7 @@ py_library(
     name = "cashflows",
     srcs = ["cashflows.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # numpy dep,
         # tensorflow dep,
@@ -61,6 +65,7 @@ py_test(
     srcs = ["cashflows_test.py"],
     shard_count = 4,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -74,6 +79,7 @@ py_library(
     name = "swap",
     srcs = ["swap.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":cashflows",
         # numpy dep,
@@ -87,6 +93,7 @@ py_test(
     srcs = ["swap_test.py"],
     shard_count = 4,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

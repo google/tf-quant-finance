@@ -12,6 +12,7 @@ py_library(
     name = "approximations",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":calibration",
         ":european_options",
@@ -23,6 +24,7 @@ py_library(
     name = "european_options",
     srcs = ["european_options.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":implied_volatility",
         # tensorflow dep,
@@ -33,6 +35,7 @@ py_test(
     name = "european_options_test",
     srcs = ["european_options_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -46,6 +49,7 @@ py_library(
     name = "implied_volatility",
     srcs = ["implied_volatility.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # numpy dep,
         # tensorflow dep,
@@ -57,6 +61,7 @@ py_test(
     srcs = ["implied_volatility_test.py"],
     shard_count = 4,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -70,6 +75,7 @@ py_library(
     name = "calibration",
     srcs = ["calibration.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":european_options",
         ":implied_volatility",
@@ -87,6 +93,7 @@ py_test(
     srcs = ["calibration_test.py"],
     shard_count = 20,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

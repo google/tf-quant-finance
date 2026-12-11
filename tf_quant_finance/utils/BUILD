@@ -12,6 +12,7 @@ py_library(
     name = "utils",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":dataclass",
         ":shape_utils",
@@ -23,6 +24,7 @@ py_library(
     name = "tf_functions",
     srcs = ["tf_functions.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # numpy dep,
         # tensorflow dep,
@@ -34,6 +36,7 @@ py_test(
     size = "small",
     srcs = ["tf_functions_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -46,6 +49,7 @@ py_library(
     name = "dataclass",
     srcs = ["dataclass.py"],
     strict_deps = False,
+    type_checking = False,
 )
 
 py_test(
@@ -53,6 +57,7 @@ py_test(
     size = "small",
     srcs = ["dataclass_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -64,6 +69,7 @@ py_library(
     name = "shape_utils",
     srcs = ["shape_utils.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # tensorflow dep,
     ],
@@ -75,6 +81,7 @@ py_test(
     srcs = ["shape_utils_test.py"],
     shard_count = 2,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

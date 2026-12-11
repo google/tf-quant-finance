@@ -12,6 +12,7 @@ py_library(
     name = "hjm",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":calibration",
         ":cap_floor",
@@ -26,6 +27,7 @@ py_library(
     name = "quasi_gaussian_hjm",
     srcs = ["quasi_gaussian_hjm.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math/random_ops",
         "//tf_quant_finance/models:generic_ito_process",
@@ -42,6 +44,7 @@ py_test(
     srcs = ["quasi_gaussian_hjm_test.py"],
     shard_count = 8,
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":quasi_gaussian_hjm",
         "//tf_quant_finance",
@@ -55,6 +58,7 @@ py_library(
     name = "gaussian_hjm",
     srcs = ["gaussian_hjm.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "quasi_gaussian_hjm",
         "//tf_quant_finance/math:piecewise",
@@ -73,6 +77,7 @@ py_test(
     srcs = ["gaussian_hjm_test.py"],
     shard_count = 8,
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":gaussian_hjm",
         "//tf_quant_finance",
@@ -86,6 +91,7 @@ py_library(
     name = "zero_coupon_bond_option_util",
     srcs = ["zero_coupon_bond_option_util.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/models:utils",
         "//tf_quant_finance/types",
@@ -98,6 +104,7 @@ py_library(
     name = "zero_coupon_bond_option",
     srcs = ["zero_coupon_bond_option.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":quasi_gaussian_hjm",
         ":zero_coupon_bond_option_util",
@@ -112,6 +119,7 @@ py_test(
     srcs = ["zero_coupon_bond_option_test.py"],
     shard_count = 8,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -125,6 +133,7 @@ py_library(
     name = "cap_floor",
     srcs = ["cap_floor.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":zero_coupon_bond_option",
         "//tf_quant_finance/math/random_ops",
@@ -140,6 +149,7 @@ py_test(
     srcs = ["cap_floor_test.py"],
     shard_count = 8,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -152,6 +162,7 @@ py_library(
     name = "swaption_util",
     srcs = ["swaption_util.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/models:utils",
         "//tf_quant_finance/types",
@@ -163,6 +174,7 @@ py_library(
     name = "swaption_pricing",
     srcs = ["swaption_pricing.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":gaussian_hjm",
         ":quasi_gaussian_hjm",
@@ -180,6 +192,7 @@ py_test(
     srcs = ["swaption_pricing_test.py"],
     shard_count = 8,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -192,6 +205,7 @@ py_library(
     name = "calibration",
     srcs = ["calibration.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":quasi_gaussian_hjm",
         ":swaption_util",
@@ -213,6 +227,7 @@ py_test(
     srcs = ["calibration_test.py"],
     shard_count = 12,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -227,6 +242,7 @@ py_test(
     srcs = ["calibration_xla_test.py"],
     shard_count = 1,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

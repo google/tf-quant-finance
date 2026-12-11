@@ -12,6 +12,7 @@ py_library(
     name = "geometric_brownian_motion",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":multivariate_geometric_brownian_motion",
         ":univariate_geometric_brownian_motion",
@@ -22,6 +23,7 @@ py_library(
     name = "geometric_brownian_motion_test_utils",
     srcs = ["geometric_brownian_motion_test_utils.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/models:utils",
         # numpy dep,
@@ -33,6 +35,7 @@ py_library(
     name = "univariate_geometric_brownian_motion",
     srcs = ["univariate_geometric_brownian_motion.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math/pde",
         "//tf_quant_finance/models:ito_process",
@@ -46,6 +49,7 @@ py_library(
     name = "multivariate_geometric_brownian_motion",
     srcs = ["multivariate_geometric_brownian_motion.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math/pde",
         "//tf_quant_finance/models:ito_process",
@@ -62,6 +66,7 @@ py_test(
     srcs = ["geometric_brownian_motion_test.py"],
     shard_count = 8,
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":geometric_brownian_motion",
         ":geometric_brownian_motion_test_utils",
@@ -81,6 +86,7 @@ py_test(
     srcs = ["geometric_brownian_motion_test_utils_test.py"],
     shard_count = 8,
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":geometric_brownian_motion",
         ":geometric_brownian_motion_test_utils",

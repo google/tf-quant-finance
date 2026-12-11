@@ -12,6 +12,7 @@ py_library(
     name = "constant_fwd",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":constant_fwd_interpolation",
         # tensorflow dep,
@@ -22,6 +23,7 @@ py_library(
     name = "constant_fwd_interpolation",
     srcs = ["constant_fwd_interpolation.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # numpy dep,
         # tensorflow dep,
@@ -34,6 +36,7 @@ py_test(
     srcs = ["constant_fwd_interpolation_test.py"],
     shard_count = 2,
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":constant_fwd_interpolation",
         "//tf_quant_finance",
