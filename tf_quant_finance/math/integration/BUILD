@@ -14,6 +14,7 @@ py_library(
         "__init__.py",
     ],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":adaptive_update",
         ":gauss_constants",
@@ -30,6 +31,7 @@ py_library(
         "integrate.py",
     ],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":gauss_constants",
         ":gauss_legendre",
@@ -44,6 +46,7 @@ py_library(
         "simpson.py",
     ],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # tensorflow dep,
     ],
@@ -55,6 +58,7 @@ py_library(
         "gauss_legendre.py",
     ],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":gauss_constants",
         # tensorflow dep,
@@ -67,6 +71,7 @@ py_library(
         "gauss_kronrod.py",
     ],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":adaptive_update",
         ":gauss_constants",
@@ -80,6 +85,7 @@ py_library(
         "adaptive_update.py",
     ],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # tensorflow dep,
     ],
@@ -91,6 +97,7 @@ py_library(
         "gauss_constants.py",
     ],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # tensorflow dep,
     ],
@@ -101,6 +108,7 @@ py_test(
     size = "medium",
     srcs = ["integration_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

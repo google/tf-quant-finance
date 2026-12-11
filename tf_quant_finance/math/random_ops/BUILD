@@ -12,6 +12,7 @@ py_library(
     name = "random_ops",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":multivariate_normal",
         ":stateless",
@@ -25,6 +26,7 @@ py_library(
     name = "multivariate_normal",
     srcs = ["multivariate_normal.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math/random_ops/halton",
         "//tf_quant_finance/math/random_ops/sobol",
@@ -37,6 +39,7 @@ py_library(
     name = "uniform",
     srcs = ["uniform.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":multivariate_normal",
         "//tf_quant_finance/math/random_ops/halton",
@@ -51,6 +54,7 @@ py_library(
         "stateless.py",
     ],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # numpy dep,
         # tensorflow dep,
@@ -64,6 +68,7 @@ py_test(
     srcs = ["multivariate_normal_test.py"],
     shard_count = 3,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -78,6 +83,7 @@ py_test(
     size = "small",
     srcs = ["stateless_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -92,6 +98,7 @@ py_test(
     srcs = ["uniform_test.py"],
     shard_count = 3,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

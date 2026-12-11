@@ -12,6 +12,7 @@ py_library(
         "__init__.py",
     ],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":constants",
         ":date_tensor",
@@ -28,12 +29,14 @@ py_library(
     name = "constants",
     srcs = ["constants.py"],
     strict_deps = False,
+    type_checking = False,
 )
 
 py_library(
     name = "date_utils",
     srcs = ["date_utils.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # tensorflow dep,
     ],
@@ -43,6 +46,7 @@ py_library(
     name = "tensor_wrapper",
     srcs = ["tensor_wrapper.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # tensorflow dep,
     ],
@@ -52,6 +56,7 @@ py_library(
     name = "date_tensor",
     srcs = ["date_tensor.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":constants",
         ":date_utils",
@@ -66,6 +71,7 @@ py_library(
     name = "bounded_holiday_calendar",
     srcs = ["bounded_holiday_calendar.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":constants",
         ":date_tensor",
@@ -80,6 +86,7 @@ py_library(
     name = "holiday_utils",
     srcs = ["holiday_utils.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # tensorflow dep,
     ],
@@ -89,6 +96,7 @@ py_library(
     name = "unbounded_holiday_calendar",
     srcs = ["unbounded_holiday_calendar.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":constants",
         ":date_tensor",
@@ -103,6 +111,7 @@ py_library(
     name = "holiday_calendar",
     srcs = ["holiday_calendar.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":constants",
         # tensorflow dep,
@@ -113,6 +122,7 @@ py_library(
     name = "holiday_calendar_factory",
     srcs = ["holiday_calendar_factory.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":bounded_holiday_calendar",
         ":unbounded_holiday_calendar",
@@ -125,6 +135,7 @@ py_library(
     name = "schedules",
     srcs = ["schedules.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":constants",
         ":date_tensor",
@@ -138,6 +149,7 @@ py_test(
     timeout = "moderate",
     srcs = ["date_tensor_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":test_data",
         "//tf_quant_finance",
@@ -153,6 +165,7 @@ py_test(
     timeout = "moderate",
     srcs = ["date_utils_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":test_data",
         "//tf_quant_finance",
@@ -169,6 +182,7 @@ py_test(
     srcs = ["holiday_calendar_test.py"],
     shard_count = 3,
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":bounded_holiday_calendar",
         ":test_data",
@@ -188,6 +202,7 @@ py_test(
     srcs = ["schedules_test.py"],
     shard_count = 4,
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":test_data",
         "//tf_quant_finance",
@@ -204,6 +219,7 @@ py_library(
         "test_data.py",
     ],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":datetime",
     ],
@@ -213,6 +229,7 @@ py_library(
     name = "daycounts",
     srcs = ["daycounts.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":date_tensor",
         ":date_utils",
@@ -226,6 +243,7 @@ py_test(
     srcs = ["daycounts_test.py"],
     shard_count = 4,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

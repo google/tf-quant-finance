@@ -12,6 +12,7 @@ py_library(
     name = "cir",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":cir_model",
     ],
@@ -21,6 +22,7 @@ py_library(
     name = "cir_model",
     srcs = ["cir_model.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math:piecewise",
         "//tf_quant_finance/math/random_ops",
@@ -37,6 +39,7 @@ py_test(
     srcs = ["cir_test.py"],
     shard_count = 5,
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":cir_model",
         "//tf_quant_finance",

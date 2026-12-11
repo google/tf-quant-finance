@@ -12,6 +12,7 @@ py_library(
     name = "cubic",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":cubic_interpolation",
         # tensorflow dep,
@@ -22,6 +23,7 @@ py_library(
     name = "cubic_interpolation",
     srcs = ["cubic_interpolation.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/types",
         "//tf_quant_finance/utils",
@@ -36,6 +38,7 @@ py_test(
     srcs = ["cubic_interpolation_test.py"],
     shard_count = 2,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

@@ -12,6 +12,7 @@ py_library(
     name = "math",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":diff_ops",
         ":gradient",
@@ -33,6 +34,7 @@ py_library(
     name = "diff_ops",
     srcs = ["diff_ops.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # numpy dep,
         # tensorflow dep,
@@ -44,6 +46,7 @@ py_test(
     size = "small",
     srcs = ["diff_ops_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -56,6 +59,7 @@ py_library(
     name = "gradient",
     srcs = ["gradient.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # tensorflow dep,
     ],
@@ -67,6 +71,7 @@ py_test(
     srcs = ["gradient_test.py"],
     shard_count = 4,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -79,6 +84,7 @@ py_library(
     name = "jacobian",
     srcs = ["jacobian.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # tensorflow dep,
     ],
@@ -91,6 +97,7 @@ py_test(
     srcs = ["jacobian_test.py"],
     shard_count = 4,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -103,6 +110,7 @@ py_library(
     name = "segment_ops",
     srcs = ["segment_ops.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":diff_ops",
         # numpy dep,
@@ -115,6 +123,7 @@ py_test(
     size = "small",
     srcs = ["segment_ops_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":segment_ops",
         # test util,
@@ -127,6 +136,7 @@ py_library(
     name = "piecewise",
     srcs = ["piecewise.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # numpy dep,
         # tensorflow dep,
@@ -139,6 +149,7 @@ py_test(
     srcs = ["piecewise_test.py"],
     shard_count = 5,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -152,6 +163,7 @@ py_library(
     name = "custom_loops",
     srcs = ["custom_loops.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/utils",
         # tensorflow dep,
@@ -165,6 +177,7 @@ py_test(
     srcs = ["custom_loops_test.py"],
     shard_count = 12,
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":custom_loops",
         "//tf_quant_finance",
@@ -180,6 +193,7 @@ py_library(
     name = "pad",
     srcs = ["pad.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/datetime:date_tensor",
         # tensorflow dep,
@@ -191,6 +205,7 @@ py_test(
     size = "small",
     srcs = ["pad_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

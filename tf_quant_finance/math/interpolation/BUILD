@@ -11,6 +11,7 @@ py_library(
     name = "interpolation",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math/interpolation/cubic",
         "//tf_quant_finance/math/interpolation/interpolation_2d",

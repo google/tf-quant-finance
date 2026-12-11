@@ -12,6 +12,7 @@ py_library(
     name = "root_search",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":brent",
         ":newton",
@@ -23,6 +24,7 @@ py_library(
     name = "brent",
     srcs = ["brent.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/types",
         "//tf_quant_finance/utils",
@@ -37,6 +39,7 @@ py_test(
     timeout = "moderate",
     srcs = ["brent_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":brent",
         ":utils",
@@ -50,6 +53,7 @@ py_library(
     name = "newton",
     srcs = ["newton.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # numpy dep,
         # tensorflow dep,
@@ -62,6 +66,7 @@ py_test(
     timeout = "moderate",
     srcs = ["newton_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":newton",
         ":utils",
@@ -75,6 +80,7 @@ py_library(
     name = "utils",
     srcs = ["utils.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # numpy dep,
         # tensorflow dep,

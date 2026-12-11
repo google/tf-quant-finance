@@ -12,6 +12,7 @@ py_library(
     name = "linear",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":linear_interpolation",
         # tensorflow dep,
@@ -22,6 +23,7 @@ py_library(
     name = "linear_interpolation",
     srcs = ["linear_interpolation.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math:piecewise",
         "//tf_quant_finance/types",
@@ -36,6 +38,7 @@ py_test(
     srcs = ["linear_interpolation_test.py"],
     shard_count = 3,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

@@ -12,6 +12,7 @@ py_library(
     name = "optimizer",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":conjugate_gradient",
     ],
@@ -22,6 +23,7 @@ py_test(
     size = "medium",
     srcs = ["optimizer_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -34,6 +36,7 @@ py_library(
     name = "conjugate_gradient",
     srcs = ["conjugate_gradient.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/types",
         "//tf_quant_finance/utils",
@@ -50,6 +53,7 @@ py_test(
     srcs = ["conjugate_gradient_test.py"],
     shard_count = 10,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

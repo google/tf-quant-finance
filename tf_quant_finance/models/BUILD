@@ -12,6 +12,7 @@ py_library(
     name = "models",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":euler_sampling",
         ":generic_ito_process",
@@ -34,12 +35,14 @@ py_library(
     name = "valuation_method",
     srcs = ["valuation_method.py"],
     strict_deps = False,
+    type_checking = False,
 )
 
 py_library(
     name = "ito_process",
     srcs = ["ito_process.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [],
 )
 
@@ -47,6 +50,7 @@ py_library(
     name = "generic_ito_process",
     srcs = ["generic_ito_process.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":euler_sampling",
         ":ito_process",
@@ -62,6 +66,7 @@ py_test(
     srcs = ["generic_ito_process_test.py"],
     shard_count = 4,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -76,6 +81,7 @@ py_library(
     name = "euler_sampling",
     srcs = ["euler_sampling.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":utils",
         "//tf_quant_finance/math:custom_loops",
@@ -93,6 +99,7 @@ py_test(
     srcs = ["euler_sampling_test.py"],
     shard_count = 20,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -106,6 +113,7 @@ py_library(
     name = "milstein_sampling",
     srcs = ["milstein_sampling.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":utils",
         "//tf_quant_finance/math:custom_loops",
@@ -124,6 +132,7 @@ py_test(
     srcs = ["milstein_sampling_test.py"],
     shard_count = 6,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -137,6 +146,7 @@ py_library(
     name = "joined_ito_process",
     srcs = ["joined_ito_process.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":euler_sampling",
         ":generic_ito_process",
@@ -155,6 +165,7 @@ py_test(
     srcs = ["joined_ito_process_test.py"],
     shard_count = 3,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -167,6 +178,7 @@ py_library(
     name = "utils",
     srcs = ["utils.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math/random_ops",
         # tensorflow dep,
@@ -179,6 +191,7 @@ py_test(
     srcs = ["utils_test.py"],
     shard_count = 3,
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":utils",
         "//tf_quant_finance",
@@ -193,6 +206,7 @@ py_library(
     name = "realized_volatility",
     srcs = ["realized_volatility.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math:diff_ops",
         # tensorflow dep,
@@ -204,6 +218,7 @@ py_test(
     size = "small",
     srcs = ["realized_volatility_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

@@ -11,6 +11,7 @@ py_library(
     name = "pde",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":boundary_conditions",
         ":fd_solvers",
@@ -22,6 +23,7 @@ py_library(
     name = "fd_solvers",
     srcs = ["fd_solvers.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math/pde/steppers",
         # tensorflow dep,
@@ -32,6 +34,7 @@ py_library(
     name = "boundary_conditions",
     srcs = ["boundary_conditions.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [],
 )
 
@@ -39,6 +42,7 @@ py_library(
     name = "grids",
     srcs = ["grids.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # numpy dep,
         # tensorflow dep,

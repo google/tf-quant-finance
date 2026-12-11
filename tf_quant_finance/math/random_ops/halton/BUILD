@@ -12,6 +12,7 @@ py_library(
     name = "halton",
     srcs = ["__init__.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":halton_impl",
         # tensorflow dep,
@@ -22,6 +23,7 @@ py_library(
     name = "halton_impl",
     srcs = ["halton_impl.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/math/random_ops:stateless",
         "//tf_quant_finance/types",
@@ -39,6 +41,7 @@ py_test(
     srcs = ["halton_test.py"],
     shard_count = 2,
     strict_deps = False,
+    type_checking = False,
     deps = [
         # test util,
         "//tf_quant_finance/math",

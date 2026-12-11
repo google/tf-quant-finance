@@ -24,6 +24,7 @@ py_library(
         "weighted_implicit_explicit.py",
     ],
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance/utils",
         # tensorflow dep,
@@ -37,6 +38,7 @@ py_test(
     srcs = ["parabolic_equation_stepper_test.py"],
     shard_count = 12,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -52,6 +54,7 @@ py_test(
     srcs = ["time_marching_schemes_test.py"],
     shard_count = 1,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -68,6 +71,7 @@ py_test(
     srcs = ["multidim_parabolic_equation_stepper_test.py"],
     shard_count = 12,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -81,6 +85,7 @@ py_test(
     srcs = ["douglas_adi_scheme_test.py"],
     shard_count = 1,
     strict_deps = False,
+    type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
