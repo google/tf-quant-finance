@@ -10,6 +10,7 @@ py_library(
     name = "american_option_pricing",
     srcs = ["__init__.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":andersen_lake",
         ":common",
@@ -21,6 +22,7 @@ py_library(
     name = "exercise_boundary",
     srcs = ["exercise_boundary.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":common",
         "//tf_quant_finance/math/integration",
@@ -35,6 +37,7 @@ py_library(
     name = "andersen_lake",
     srcs = ["andersen_lake.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":common",
         ":exercise_boundary",
@@ -49,6 +52,7 @@ py_library(
     name = "common",
     srcs = ["common.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance/types",
         # numpy dep,
@@ -63,6 +67,7 @@ py_test(
     srcs = ["exercise_boundary_test.py"],
     shard_count = 2,
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":common",
         "//tf_quant_finance",
@@ -79,6 +84,7 @@ py_test(
     srcs = ["andersen_lake_test.py"],
     shard_count = 10,
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

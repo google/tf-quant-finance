@@ -12,6 +12,7 @@ py_library(
     name = "rate_instruments",
     srcs = ["__init__.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":cashflow_streams",
         ":coupon_specs",
@@ -26,6 +27,7 @@ py_library(
     name = "utils",
     srcs = ["utils.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance/experimental/pricing_platform/instrument_protos",
     ],
@@ -35,6 +37,7 @@ py_library(
     name = "coupon_specs",
     srcs = ["coupon_specs.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance/experimental/pricing_platform/framework/core:types",
         # tensorflow dep,
@@ -45,6 +48,7 @@ py_library(
     name = "cashflow_streams",
     srcs = ["cashflow_streams.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":coupon_specs",
         "//tf_quant_finance/datetime",
@@ -65,6 +69,7 @@ py_test(
     srcs = ["cashflow_streams_test.py"],
     shard_count = 2,
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

@@ -12,6 +12,7 @@ py_library(
         "__init__.py",
     ],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":bond",
         ":cap_floor",
@@ -37,6 +38,7 @@ py_library(
         "rates_common.py",
     ],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         # attr dep,
         # numpy dep,
@@ -50,6 +52,7 @@ py_library(
         "forward_rate_agreement.py",
     ],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         # attr dep,
         # numpy dep,
@@ -63,6 +66,7 @@ py_library(
         "eurodollar_futures.py",
     ],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":rates_common",
         # attr dep,
@@ -77,6 +81,7 @@ py_library(
         "overnight_index_linked_futures.py",
     ],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":rates_common",
         # attr dep,
@@ -91,6 +96,7 @@ py_library(
         "cashflow_stream.py",
     ],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":rates_common",
         # attr dep,
@@ -105,6 +111,7 @@ py_library(
         "interest_rate_swap.py",
     ],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":cashflow_stream",
         # attr dep,
@@ -119,6 +126,7 @@ py_library(
         "rate_curve.py",
     ],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         # attr dep,
         # numpy dep,
@@ -132,6 +140,7 @@ py_test(
     timeout = "moderate",
     srcs = ["forward_rate_agreement_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -146,6 +155,7 @@ py_test(
     timeout = "moderate",
     srcs = ["eurodollar_futures_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":instruments",
         "//tf_quant_finance",
@@ -160,6 +170,7 @@ py_test(
     timeout = "moderate",
     srcs = ["overnight_index_linked_futures_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":instruments",
         "//tf_quant_finance",
@@ -174,6 +185,7 @@ py_test(
     timeout = "moderate",
     srcs = ["interest_rate_swap_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":instruments",
         "//tf_quant_finance",
@@ -188,6 +200,7 @@ py_test(
     timeout = "moderate",
     srcs = ["cashflow_stream_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":instruments",
         "//tf_quant_finance",
@@ -202,6 +215,7 @@ py_library(
         "bond.py",
     ],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":cashflow_stream",
         # attr dep,
@@ -216,6 +230,7 @@ py_test(
     timeout = "moderate",
     srcs = ["bond_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":instruments",
         "//tf_quant_finance",
@@ -230,6 +245,7 @@ py_library(
         "swaption.py",
     ],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         # attr dep,
         # numpy dep,
@@ -243,6 +259,7 @@ py_test(
     timeout = "moderate",
     srcs = ["swaption_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":instruments",
         "//tf_quant_finance",
@@ -257,6 +274,7 @@ py_library(
         "cap_floor.py",
     ],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         # attr dep,
         # numpy dep,
@@ -271,6 +289,7 @@ py_test(
     srcs = ["cap_floor_test.py"],
     shard_count = 2,
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":instruments",
         "//tf_quant_finance",
@@ -285,6 +304,7 @@ py_library(
         "floating_rate_note.py",
     ],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":cashflow_stream",
         # attr dep,
@@ -299,6 +319,7 @@ py_test(
     timeout = "moderate",
     srcs = ["floating_rate_note_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":instruments",
         "//tf_quant_finance",
@@ -313,6 +334,7 @@ py_library(
         "cms_swap.py",
     ],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         # attr dep,
         # numpy dep,
@@ -327,6 +349,7 @@ py_test(
     srcs = ["cms_swap_test.py"],
     shard_count = 10,
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":instruments",
         "//tf_quant_finance",
@@ -341,6 +364,7 @@ py_test(
     timeout = "moderate",
     srcs = ["rate_curve_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":rate_curve",
         "//tf_quant_finance",

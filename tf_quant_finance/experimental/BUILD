@@ -12,6 +12,7 @@ py_library(
     name = "experimental",
     srcs = ["__init__.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":io",
         "//tf_quant_finance/experimental/american_option_pricing",
@@ -39,6 +40,7 @@ py_library(
     name = "io",
     srcs = ["io.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         # numpy dep,
         # tensorflow dep,
@@ -51,6 +53,7 @@ py_test(
     srcs = ["io_test.py"],
     shard_count = 2,
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

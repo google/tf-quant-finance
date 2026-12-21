@@ -12,6 +12,7 @@ py_library(
     name = "american_option",
     srcs = ["__init__.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":american_option_impl",
         ":proto_utils",
@@ -24,6 +25,7 @@ py_library(
     name = "american_option_impl",
     srcs = ["american_option_impl.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":proto_utils",
         ":utils",
@@ -44,6 +46,7 @@ py_test(
     srcs = ["american_option_impl_test.py"],
     shard_count = 4,
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -56,6 +59,7 @@ py_library(
     name = "proto_utils",
     srcs = ["proto_utils.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance/experimental/pricing_platform/framework:utils",
         "//tf_quant_finance/experimental/pricing_platform/framework/core:business_days",
@@ -75,6 +79,7 @@ py_library(
     name = "utils",
     srcs = ["utils.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance/datetime",
         "//tf_quant_finance/experimental/pricing_platform/framework/core:types",
@@ -90,6 +95,7 @@ py_test(
     size = "medium",
     srcs = ["utils_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":utils",
         # test util,

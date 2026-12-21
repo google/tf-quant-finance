@@ -11,6 +11,7 @@ py_library(
     name = "pricing_platform",
     srcs = ["__init__.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance/experimental/pricing_platform/framework",
         "//tf_quant_finance/experimental/pricing_platform/instrument_protos",

@@ -12,6 +12,7 @@ py_library(
     name = "svi",
     srcs = ["__init__.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":calibration",
         ":parameterizations",
@@ -22,6 +23,7 @@ py_library(
     name = "calibration",
     srcs = ["calibration.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":parameterizations",
         "//tf_quant_finance/math",
@@ -36,6 +38,7 @@ py_test(
     timeout = "long",
     srcs = ["calibration_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":calibration",
         ":parameterizations",
@@ -52,6 +55,7 @@ py_library(
     name = "parameterizations",
     srcs = ["parameterizations.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         # tensorflow dep,
     ],
@@ -63,6 +67,7 @@ py_test(
     timeout = "moderate",
     srcs = ["parameterizations_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":parameterizations",
         "//tf_quant_finance",

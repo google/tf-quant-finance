@@ -11,6 +11,7 @@ py_library(
     name = "framework",
     srcs = ["__init__.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance/experimental/pricing_platform/framework/core",
         "//tf_quant_finance/experimental/pricing_platform/framework/equity_instruments",
@@ -23,4 +24,5 @@ py_library(
     name = "utils",
     srcs = ["utils.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
 )

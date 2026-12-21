@@ -12,6 +12,7 @@ py_library(
     name = "market_data",
     srcs = ["__init__.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":market_data_config",
         ":market_data_impl",
@@ -25,6 +26,7 @@ py_library(
     name = "market_data_impl",
     srcs = ["market_data_impl.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":market_data_config",
         ":volatility_surface",
@@ -43,6 +45,7 @@ py_test(
     size = "small",
     srcs = ["market_data_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -53,6 +56,7 @@ py_library(
     name = "market_data_config",
     srcs = ["market_data_config.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance/experimental/pricing_platform/framework/core:currencies",
         "//tf_quant_finance/experimental/pricing_platform/framework/core:curve_types",
@@ -67,6 +71,7 @@ py_library(
     name = "utils",
     srcs = ["utils.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance/datetime",
         "//tf_quant_finance/experimental/pricing_platform/framework/core:business_days",
@@ -85,6 +90,7 @@ py_test(
     size = "small",
     srcs = ["utils_test.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -95,6 +101,7 @@ py_library(
     name = "rate_curve",
     srcs = ["rate_curve.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":utils",
         "//tf_quant_finance/datetime",
@@ -116,6 +123,7 @@ py_test(
     srcs = ["rate_curve_test.py"],
     shard_count = 2,
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -126,6 +134,7 @@ py_library(
     name = "volatility_surface",
     srcs = ["volatility_surface.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":utils",
         "//tf_quant_finance/datetime",
@@ -147,6 +156,7 @@ py_test(
     srcs = ["volatility_surface_test.py"],
     shard_count = 2,
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,

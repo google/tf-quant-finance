@@ -12,6 +12,7 @@ py_library(
     name = "interest_rate_swap",
     srcs = ["__init__.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":interest_rate_swap_impl",
     ],
@@ -21,6 +22,7 @@ py_library(
     name = "interest_rate_swap_impl",
     srcs = ["interest_rate_swap_impl.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":proto_utils",
         "//tf_quant_finance/datetime",
@@ -43,6 +45,7 @@ py_test(
     srcs = ["interest_rate_swap_test.py"],
     shard_count = 6,
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance",
         # test util,
@@ -56,6 +59,7 @@ py_library(
     name = "proto_utils",
     srcs = ["proto_utils.py"],
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         "//tf_quant_finance/experimental/pricing_platform/framework:utils",
         "//tf_quant_finance/experimental/pricing_platform/framework/core:business_days",
@@ -75,6 +79,7 @@ py_test(
     srcs = ["proto_utils_test.py"],
     shard_count = 2,
     strict_deps = False,
+    # copybara:uncomment type_checking = False,
     deps = [
         ":proto_utils",
         "//tf_quant_finance",
