@@ -717,6 +717,65 @@ class VanillaPrice(parameterized.TestCase, tf.test.TestCase):
     self.assertAllClose(price, expected_price, 10e-3)
     self.assertEqual(price.dtype, dtype)
 
+  def test_binary_price_spots_with_dividends(self):
+    """Binary prices from spots must use the dividend-adjusted forward."""
+    spots, strikes, expiries = 100.0, 100.0, 1.0
+    discount_rates, dividend_rates, volatilities = 0.05, 0.05, 0.2
+    forwards = spots * np.exp((discount_rates - dividend_rates) * expiries)
+    common = dict(volatilities=volatilities, strikes=strikes, expiries=expiries,
+                  discount_rates=discount_rates, dividend_rates=dividend_rates,
+                  dtype=tf.float64)
+    from_spots = tff.black_scholes.binary_price(spots=spots, **common)
+    from_forwards = tff.black_scholes.binary_price(forwards=forwards, **common)
+    d2 = (np.log(forwards / strikes) / (volatilities * np.sqrt(expiries))
+          - volatilities * np.sqrt(expiries) / 2)
+    expected = np.exp(-discount_rates * expiries) * self.evaluate(
+        tfp.distributions.Normal(np.float64(0), np.float64(1)).cdf(d2))
+    self.assertAllClose(from_spots, from_forwards, rtol=1e-12, atol=1e-12)
+    self.assertAllClose(from_spots, expected, rtol=1e-10, atol=1e-10)
+    # Asset-or-nothing minus K times cash-or-nothing must equal the vanilla.
+    asset_or_nothing = tff.black_scholes.asset_or_nothing_price(
+        spots=spots, **common)
+    vanilla = tff.black_scholes.option_price(spots=spots, **common)
+    self.assertAllClose(asset_or_nothing - strikes * from_spots, vanilla,
+                        rtol=1e-10, atol=1e-10)
+
+  def test_barrier_knock_out_rebate_haug(self):
+    """Knock-out prices with a rebate match Haug (2007), Table 4-13."""
+    price = tff.black_scholes.barrier_price(
+        volatilities=[.25, .25, .25, .25],
+        strikes=[90., 90., 90., 90.],
+        expiries=[.5, .5, .5, .5],
+        spots=[100., 100., 100., 100.],
+        discount_rates=[.08, .08, .08, .08],
+        dividend_rates=[.04, .04, .04, .04],
+        barriers=[95., 105., 95., 105.],
+        rebates=[3., 3., 3., 3.],
+        is_barrier_down=[True, False, True, False],
+        is_knock_out=[True, True, True, True],
+        is_call_options=[True, True, False, False],
+        dtype=tf.float64)
+    self.assertAllClose(price, [9.0246, 2.6789, 2.2798, 3.7760],
+                        rtol=1e-4, atol=1e-4)
+
+  def test_barrier_knock_in_rebate_put_equals_call(self):
+    """A knock-in rebate is paid at expiry if the barrier is never hit.
+
+    Its value does not depend on the option type, so the rebate contribution of
+    a down-and-in put must equal that of the matching down-and-in call, for
+    strikes above and below the barrier.
+    """
+    def rebate_value(is_call, strike):
+      common = dict(volatilities=.15, strikes=strike, expiries=.5, spots=100.,
+                    discount_rates=.08, dividend_rates=0., barriers=80.,
+                    is_barrier_down=True, is_knock_out=False,
+                    is_call_options=is_call, dtype=tf.float64)
+      return (tff.black_scholes.barrier_price(rebates=10., **common) -
+              tff.black_scholes.barrier_price(rebates=0., **common))
+    for strike in (70., 100.):
+      self.assertAllClose(rebate_value(False, strike),
+                          rebate_value(True, strike), rtol=1e-10, atol=1e-10)
+
   def barrier_option_call_xla(self):
     """Tests barrier option price with XLA."""
     dtype = tf.float64

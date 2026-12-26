@@ -358,7 +358,7 @@ def barrier_price(*,
         [1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0],  # up and in call
         [0, 0, 1, 1, 0, 0, -1, -1, 0, 0, 1, 1],  # up and out put
         [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],  # up and out call
-        [0, 0, 1, 1, -1, -1, 1, 1, 0, 0, 1, 1],  # down and in put
+        [0, 0, 1, 1, -1, -1, 1, 1, 1, 1, 0, 0],  # down and in put
         [0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0],  # down and in call
         [1, 1, -1, -1, 1, 1, -1, -1, 0, 0, 1, 1],  # down and out put
         [1, 1, 0, 0, -1, -1, 0, 0, 0, 0, 1, 1]])  # down and out call
@@ -395,9 +395,9 @@ def barrier_price(*,
     y = (tf.math.log((barriers**2) / (spots * strikes)) / (
         sqrt_var)) + (lamda * sqrt_var)
     y1 = (tf.math.log(barriers / spots) / (sqrt_var)) + (lamda * sqrt_var)
-    b = ((mu**2) + (2 * (volatilities**2) * discount_rates)) / (volatilities**2)
-    z = (tf.math.log(barriers / spots) / (sqrt_var)) + (b * sqrt_var)
     a = mu / (volatilities**2)
+    b = tf.math.sqrt(a**2 + 2 * discount_rates / (volatilities**2))
+    z = (tf.math.log(barriers / spots) / (sqrt_var)) + (b * sqrt_var)
 
     # Other params used for integrals
     discount_factors = tf.math.exp(
@@ -581,7 +581,7 @@ def binary_price(*,
       forwards = tf.convert_to_tensor(forwards, dtype=dtype, name='forwards')
     else:
       spots = tf.convert_to_tensor(spots, dtype=dtype, name='spots')
-      forwards = spots / discount_factors
+      forwards = spots * tf.exp(-dividend_rates * expiries) / discount_factors
 
     sqrt_var = volatilities * tf.math.sqrt(expiries)
 
